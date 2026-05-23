@@ -1,0 +1,11 @@
+target/
+*.class
+*.jar
+*.war
+*.ear
+.env
+logs/
+*.log
+.idea/
+*.iml
+.DS_Store

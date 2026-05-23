@@ -1,0 +1,89 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: family-league
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/familyleague}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: ${JPA_SHOW_SQL:false}
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        default_schema: public
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+jwt:
+  secret: ${JWT_SECRET:change-this-to-a-very-long-random-secret-at-least-256-bits-long}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}       # 24 hours
+  refresh-expiration-ms: ${JWT_REFRESH_MS:604800000} # 7 days
+
+app:
+  prediction:
+    match-lock-hours: ${MATCH_LOCK_HOURS:1}
+    league-lock-hours: ${LEAGUE_LOCK_HOURS:4}
+  admin:
+    email: ${ADMIN_EMAIL:admin@familyleague.com}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  scheduler:
+    match-reminder-cron: ${MATCH_REMINDER_CRON:0 */30 * * * *}
+    league-lock-cron: ${LEAGUE_LOCK_CRON:0 0 * * * *}
+    match-reminder-lead-hours: ${MATCH_REMINDER_LEAD_HOURS:2}
+  email:
+    bulk-batch-size: ${BULK_EMAIL_BATCH_SIZE:50}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+logging:
+  level:
+    com.familyleague: ${LOG_LEVEL:INFO}
+    org.springframework.security: WARN
+    org.flywaydb: INFO
+  file:
+    name: ${LOG_FILE:logs/family-league.log}
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
